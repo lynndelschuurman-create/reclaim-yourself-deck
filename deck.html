@@ -8,7 +8,7 @@
 
 <style>
 :root {
-  --bg:#e9bfb6;
+  --bg:#efd0cd;
   --ink:#5a3e34;
   --btn:#f1d48b;
   --btnText:#3e2b25;
@@ -22,6 +22,18 @@ html, body {
   background: var(--bg);
   color: var(--ink);
   font-family: ui-serif, Georgia, serif;
+}
+
+/* One continuous silk backdrop across every deck screen, including the intro.
+   A fixed layer avoids mobile Safari's background-attachment limitations. */
+body { isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg) url("img/blush-silk.webp") center / cover no-repeat;
 }
 
 /* Images */

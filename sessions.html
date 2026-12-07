@@ -16,14 +16,6 @@
   --btnText: #3e2b25;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
 html, body {
   margin: 0;
   padding: 0;
@@ -33,12 +25,12 @@ html, body {
 }
 
 section {
-  min-height: auto;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px clamp(24px, 6vw, 64px) clamp(24px, 6vw, 64px);
+  padding: clamp(24px, 6vw, 64px);
   text-align: center;
   box-sizing: border-box;
 }
@@ -46,11 +38,6 @@ section {
 h1 {
   font-size: clamp(30px, 5vw, 48px);
   margin-bottom: 18px;
-}
-
-h2 {
-  font-size: clamp(24px, 4vw, 32px);
-  margin-top: 36px;
 }
 
 p, li {
@@ -67,11 +54,8 @@ ul {
 }
 
 .btn {
-  border: none;
   border-radius: 999px;
-  padding: 14px 28px;
-  font-family: inherit;
-  font-size: clamp(16px, 2.4vw, 18px);
+  padding: 14px 24px;
   font-weight: 700;
   background: var(--btn);
   color: var(--btnText);
@@ -79,11 +63,6 @@ ul {
   text-decoration: none;
   display: inline-block;
   margin-top: 10px;
-  cursor: pointer;
-}
-
-.btn:hover {
-  filter: brightness(0.97);
 }
 
 .home-link {
@@ -92,136 +71,16 @@ ul {
   text-decoration: none;
   opacity: 0.85;
 }
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 4px;
-}
-
+h2 { font-size:clamp(24px,4vw,32px); margin-top:36px; }
+a:focus-visible { outline:3px solid var(--ink); outline-offset:5px; }
 nav { display:flex; flex-wrap:wrap; gap:16px 24px; justify-content:center; padding:24px 16px; }
 nav a { color:var(--ink); text-underline-offset:4px; }
-
+section { min-height:auto; padding-top:20px; }
 .session-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; width:100%; max-width:720px; }
 .session-option { padding:20px; border:1px solid #5a3e3440; border-radius:20px; background:#fff9f280; }
 .session-option h3 { margin:0; font-size:22px; }
 .session-option p { margin-bottom:0; }
-
-.request-card {
-  width: 100%;
-  max-width: 600px;
-  padding: clamp(20px, 4vw, 32px);
-  border: 1px solid #5a3e3440;
-  border-radius: 20px;
-  background: #fff9f299;
-  text-align: left;
-  box-sizing: border-box;
-  margin-top: 12px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-}
-
-.form-grid .form-field {
-  margin-bottom: 0;
-}
-
-.form-field label {
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--ink);
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
-  min-height: 46px;
-  border: 1px solid #5a3e3455;
-  border-radius: 12px;
-  background: #fffdf9;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.form-field textarea {
-  min-height: 92px;
-  resize: vertical;
-}
-
-.form-actions {
-  margin-top: 20px;
-  text-align: center;
-}
-
-.form-note {
-  margin: 12px 0 0 0;
-  font-size: 15px;
-  text-align: center;
-  opacity: 0.9;
-}
-
-.alt-booking {
-  margin-top: 18px;
-  font-size: 17px;
-}
-
-.alt-booking a {
-  color: var(--ink);
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
-.request-status {
-  display: none;
-  width: 100%;
-  max-width: 600px;
-  padding: 16px 20px;
-  margin-bottom: 12px;
-  border: 1px solid #5a3e3460;
-  border-radius: 16px;
-  background: #fff9f2;
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.6;
-  box-sizing: border-box;
-}
-
-.request-status.is-visible {
-  display: block;
-}
-
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-@media (max-width: 600px) {
-  .session-options,
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
+@media(max-width:600px) { .session-options { grid-template-columns:1fr; } }
 </style>
 </head>
 
@@ -235,7 +94,7 @@ nav a { color:var(--ink); text-underline-offset:4px; }
 <p>When you’re used to caring for others or holding everything together, it can be difficult to pause and notice what you need.</p>
 <p>A Reclaim Yourself Session offers time to slow down, reflect, and reconnect with yourself, without pressure to have the right words or arrive with everything figured out.</p>
 <p><strong>75 minutes · $90 · In person in Nelson or online</strong></p>
-<a href="#request-session" class="btn">Request a Session</a>
+<a href="https://www.facebook.com/share/1FEP6sksqh/?mibextid=wwXIfr" class="btn" target="_blank" rel="noopener">Request a Session on Facebook</a>
 <h2>What to expect</h2>
 <p>Sessions bring together card guidance, reflection, Reiki, and Craniosacral Therapy to offer space for personal reflection and well-being.</p>
 <ul>
@@ -255,66 +114,13 @@ nav a { color:var(--ink); text-underline-offset:4px; }
 </div>
 <h2>Availability</h2>
 <p><strong>Saturday appointments</strong><br>12:00 p.m. and 4:00 p.m. Pacific Time</p>
-<h2 id="request-session">Request your session</h2>
-<p>Fill out the form below with your preferred Saturday, time, and session format. I’ll reply by email to confirm availability and arrange the details. Your appointment is confirmed once we’ve agreed on a date and time.</p>
-<div id="request-status" class="request-status" role="status" aria-live="polite">
-<strong>Thank you for your request.</strong> Your message has been sent, and I’ll reply by email to confirm availability and arrange the details.
-</div>
-<form class="request-card" action="https://formsubmit.co/lynndelschuurman@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New Reclaim Yourself Session Request" />
-<input type="hidden" name="_template" value="table" />
-<input type="hidden" name="_next" value="https://reclaim-yourself.ca/sessions.html?requested=1#request-session" />
-<input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-<div class="form-grid">
-<div class="form-field">
-<label for="client-name">Your name</label>
-<input id="client-name" name="Name" type="text" required autocomplete="name" />
-</div>
-<div class="form-field">
-<label for="client-email">Email address</label>
-<input id="client-email" name="Email" type="email" required autocomplete="email" />
-</div>
-</div>
-<div class="form-grid" style="margin-top: 16px;">
-<div class="form-field">
-<label for="session-format">Session format</label>
-<select id="session-format" name="Session Format" required>
-<option value="Online (75 minutes, $90)">Online (75 minutes, $90)</option>
-<option value="In person in Nelson (75 minutes, $90)">In person in Nelson (75 minutes, $90)</option>
-</select>
-</div>
-<div class="form-field">
-<label for="preferred-time">Preferred time (Pacific Time)</label>
-<select id="preferred-time" name="Preferred Time" required>
-<option value="12:00 p.m. Pacific Time">12:00 p.m. Pacific Time</option>
-<option value="4:00 p.m. Pacific Time">4:00 p.m. Pacific Time</option>
-<option value="Either 12:00 p.m. or 4:00 p.m. Pacific Time">Either 12:00 p.m. or 4:00 p.m. Pacific Time</option>
-</select>
-</div>
-</div>
-<div class="form-field" style="margin-top: 16px;">
-<label for="preferred-saturday">Preferred Saturday</label>
-<input id="preferred-saturday" name="Preferred Saturday" type="text" required placeholder="Example: next open Saturday or May 9" />
-</div>
-<div class="form-field">
-<label for="session-note">Questions or note (optional)</label>
-<textarea id="session-note" name="Note" rows="3" placeholder="Optional: any questions before we confirm"></textarea>
-</div>
-<div class="form-actions">
-<button type="submit" class="btn">Request a Session</button>
-<p class="form-note">Please avoid sharing sensitive medical details in this form.</p>
-</div>
-</form>
-<p class="alt-booking">Prefer Facebook? <a href="https://www.facebook.com/share/1FEP6sksqh/?mibextid=wwXIfr" target="_blank" rel="noopener">Request a session on the Reclaim Yourself Facebook page</a>.</p>
+<h2>Request your session</h2>
+<p>Send me a message through the Reclaim Yourself Facebook page. Include your preferred Saturday, appointment time, and whether you’d like to meet online or in person in Nelson.</p>
+<p>I’ll reply to confirm availability and arrange the details. Your appointment is confirmed once we’ve agreed on a date and time.</p>
+<a href="https://www.facebook.com/share/1FEP6sksqh/?mibextid=wwXIfr" class="btn" target="_blank" rel="noopener">Request a Session on Facebook</a>
 <h2>A note about care</h2>
 <p>These sessions are offered for personal reflection and well-being. They are not a substitute for medical care, mental health treatment, or psychotherapy.</p>
 <a href="index.html" class="home-link">Return Home</a>
 </section></main>
-<script>
-if (new URLSearchParams(window.location.search).get("requested") === "1") {
-  var statusEl = document.getElementById("request-status");
-  if (statusEl) statusEl.classList.add("is-visible");
-}
-</script>
 </body>
 </html>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Reclaiming My Place in My Own Life</title>
 <link rel="icon" href="favicon.png" />
+<link rel="stylesheet" href="site-navigation.css" />
 
 <style>
 :root {
@@ -22,9 +23,6 @@ html, body {
   background: var(--bg);
   color: var(--ink);
   font-family: ui-serif, Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 main {
@@ -89,15 +87,18 @@ p {
 </head>
 
 <body>
-<main style="text-align:center; padding:40px 20px; max-width:700px; margin:auto; font-family:ui-serif, Georgia, serif; color:#5a3e34;">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="books.html" aria-current="page">Books</a><a href="index.html#decks">Card Decks</a><a href="sessions.html">Sessions</a><a href="about.html">About</a><a class="nav-cta" href="deck.html">Draw a Free Card</a></nav>
+
+<main id="main-content" style="text-align:center; padding:40px 20px; max-width:700px; margin:auto; font-family:ui-serif, Georgia, serif; color:#5a3e34;">
 
   <h1>Reclaiming My Place in My Own Life</h1>
   <h2 style="font-weight:400; opacity:0.85;">A poetic journey home to myself</h2>
 
  <!-- Book Section -->
-<main>
-  <img src="book_cover.png" alt="Reclaiming My Place in My Own Life book cover"
-    style="max-width:280px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.25); margin:30px auto; display:block;">
+<div>
+  <img src="img/book-cover.webp" alt="Reclaiming My Place in My Own Life book cover"
+    style="width:100%;height:auto;max-width:280px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.25); margin:30px auto; display:block;" width="800" height="1200" decoding="async">
 
   <p>
     <strong>Reclaiming My Place in My Own Life</strong> is not just a collection of poems -
@@ -115,6 +116,7 @@ p {
     Order on Amazon
   </button>
   <button class="btn" onclick="location.href='index.html'">Return Home</button>
+</div>
 </div>
 </main>
 
